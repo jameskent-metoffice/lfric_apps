@@ -17,6 +17,14 @@
 # by default, which will cause the test suite to use the source code from the
 # local clone. These can be filled to set a different source if desired.
 
+# CaMa-Flood is only extracted for tests that set "cama" (see rose-stem/flow.cylc)
+# It is the feature/oasis_mct branch, in which CaMa-Flood receives runoff through
+# OASIS3-MCT. Do not use USE_HEADS with it: that takes the default branch.
+CaMa-Flood_v4:
+    source: git@github.com:fitsumwoldemeskel/CaMa-Flood_v4.git
+    parent: fitsumwoldemeskel/CaMa-Flood_v4.git
+    ref: a30c7654ef9ab865c210f185bcd11dc64d70de0b
+
 casim:
     source: git@github.com:MetOffice/casim.git
     ref: 996db30c2bac55360623eb081b4d2e273289f4de

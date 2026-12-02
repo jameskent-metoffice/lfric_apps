@@ -9,11 +9,16 @@
 {# The run, build_ and checksum/plot tasks for coupled runs use #}
 {# the standard templating. Only fcm_make tasks are set here #}
 
+{% if task_ns.conf_name == "cama" %}
+{# The cama build app is not named fcm_make_cama: see rose-stem/app/build_cama #}
+{% set task_app = "build_cama" %}
+{% else %}
 {% set task_app = "fcm_make_"~task_ns.conf_name %}
+{% endif %}
 
-{% if task.startswith("fcm_make2") or task_ns.conf_name == "river" %}
-{# The final build step - either the fcm_make2 task or fcm_make_rivers #}
-{# which only uses a single step build #}
+{% if task.startswith("fcm_make2") or task_ns.conf_name in ["river", "cama"] %}
+{# The final build step - either the fcm_make2 task or fcm_make_river or #}
+{# build_cama which only use a single step build #}
 
     {# Generate a resource family for the task #}
     {% set resource_family = task~"_resources" %}

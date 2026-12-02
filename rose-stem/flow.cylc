@@ -112,6 +112,17 @@
 
 {% endif %}
 
+{# CaMa-Flood is only needed by tests that replace the JULES river model #}
+{% set cama_requested = namespace(value=false) %}
+{% for requested_task, requested_dict in requested_tasks.items() %}
+    {% if requested_dict.get("cama") %}
+        {% set cama_requested.value = true %}
+    {% endif %}
+{% endfor %}
+{% if not cama_requested.value %}
+    {% do dependencies.pop("CaMa-Flood_v4", None) %}
+{% endif %}
+
 [scheduling]
     [[graph]]
 {% set tasks_to_run = {} %}

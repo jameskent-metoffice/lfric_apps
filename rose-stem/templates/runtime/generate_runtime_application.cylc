@@ -70,7 +70,7 @@
         {% set script_str.name = script_str.name~" --opt-conf-key=xios_server" %}
     {% endif %}
     {% if task_values["coupled"] and task_values["restart_no"] is not none and
-          task_values["restart_no"] > 0 %}
+          task_values["restart_no"] > 0 and not task_values["cama"] %}
         {% set script_str.name = script_str.name~" --opt-conf-key=river_continue" %}
     {% endif %}
     {% set script_str.name = script_str.name~" --opt-conf-key=suite_controlled" %}

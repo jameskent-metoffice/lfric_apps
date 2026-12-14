@@ -480,6 +480,7 @@ contains
          mp_czero_rp, mpof_rp, ndrop_surf_rp, omega_rp, omnir_rp,           &
          orog_drag_param_rp, par_mezcla_rp, ran_max, ricrit_rp,             &
          rp2_callfreq, rp2_cycle_tm, rp2_decorr_ts, snow_fspd_rp,           &
+         x1r_rp, zhloc_depth_fac_rp,                                        &
          z0_soil_rp, z0_urban_mult_rp, z0hm_soil_rp, z0hm_pft_rp, z0v_rp
     use turb_diff_mod, only: l_subfilter_horiz, l_subfilter_vert, &
                              mix_factor, turb_startlev_vert,      &
@@ -1607,6 +1608,8 @@ contains
         z0_soil_rp = rp_lsfc_z0_soil
         z0_urban_mult_rp = rp_lsfc_z0_urban_mult
         z0hm_soil_rp = rp_lsfc_z0hm_soil
+        x1r_rp = x1r
+        zhloc_depth_fac_rp = zhloc_depth_fac
 
         n_pft = size(rp_lsfc_z0hm_pft)
         do n = 1, n_pft
